@@ -1,19 +1,31 @@
-# my — Portfolio
+# Ameen K — Portfolio
 
-my_portfolio, showcasing [Fara'id Pro](https://github.com/m-ameen-k/Islamic-Inheritance-Calculator) (an Islamic inheritance calculator) and WireMirror (a low-latency Android screen-mirroring project).
+Personal portfolio site of Muhammed Ameen K. It shows my work, skills and contact links. It also builds a print-ready résumé from the page content.
 
-**Live:** https://m-ameen-k.github.io/my_portfolio/
+**Live site:** https://m-ameen-k.github.io/my_portfolio/
 
-## Stack
+## Projects shown
 
-No build step, no frameworks — plain HTML, CSS and JavaScript.
+- **Fara'id Pro** — a Shafi'i Islamic inheritance calculator. [Source code](https://github.com/m-ameen-k/Islamic-Inheritance-Calculator)
+- **WireMirror** — a low-latency Android phone-to-TV screen mirroring project (in development).
 
-- **Background** — a GPU-rendered particle galaxy built with [Three.js](https://threejs.org/) and a custom shader, layered over a static CSS nebula gradient. It loads after the rest of the page, and the site works fully without it if the script is blocked or fails to load.
-- **Fonts** — Unbounded for headings, Manrope for body text, via Google Fonts.
-- **Résumé** — generated on demand from the page's own content (name, About text, skills, contact links, and the top project cards), then laid out with dedicated print styles and handed to the browser's print dialog. Editing a project on the page keeps the résumé in sync automatically — no separate file to maintain.
-- **Accessibility** — a skip-to-content link, visible focus states, semantic sections, and full support for `prefers-reduced-motion` (turns off the boot animation, scroll reveals, and the galaxy's motion).
+## Features
 
-## Local setup
+- Responsive single-page layout with smooth-scroll section navigation
+- Scroll-triggered reveal animations, skipped when the user prefers reduced motion
+- GPU-rendered particle galaxy background built with [Three.js](https://threejs.org/) and a custom shader. The page works without it if the script fails to load
+- Auto-generated, print-ready résumé built from the live page content
+- Accessibility: skip-to-content link, visible focus states, semantic sections, `prefers-reduced-motion` support
+- Dark "galaxy" look with a lavender accent
+
+## Tech stack
+
+- Plain HTML, CSS and JavaScript — no build tools, no frameworks
+- Three.js for the background
+- Google Fonts: Unbounded for headings, Manrope for body text
+- GitHub Pages, deployed by a GitHub Actions workflow
+
+## Run locally
 
 Clone the repo and open `index.html` directly, or serve it locally:
 
@@ -23,15 +35,21 @@ cd my_portfolio
 python3 -m http.server 8000
 ```
 
-Then visit `http://localhost:8000`. An internet connection is needed for the Google Fonts and Three.js includes.
+Then open `http://localhost:8000`. An internet connection is needed for the Google Fonts and Three.js files.
+
+## Project structure
+
+```
+index.html                   Page markup and content
+style.css                    Layout, theme, animations and print styles
+script.js                    Navigation, reveal animations, galaxy and résumé builder
+.github/workflows/pages.yml  Deploy to GitHub Pages on push to main
+```
 
 ## Deployment
 
-Static site, deployed with GitHub Pages from this repository.
+Every push to `main` runs `.github/workflows/pages.yml`. The workflow publishes the repository root to GitHub Pages.
 
-## Features
+## License
 
-- Responsive single-page layout with smooth-scroll section navigation
-- Scroll-triggered reveal animations, skipped entirely under reduced-motion
-- Auto-generated, print-ready résumé built straight from the live page content
-- Dark "galaxy" visual identity with a lavender accent
+MIT — see [LICENSE](LICENSE).
