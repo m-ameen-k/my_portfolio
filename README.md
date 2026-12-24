@@ -1,21 +1,29 @@
-# Ameen K — Portfolio
+# Muhammed Ameen K — Portfolio
 
-Personal portfolio for Ameen K, showcasing [Fara'id Pro](https://github.com/m-ameen-k/Islamic-Inheritance-Calculator) (an Islamic inheritance calculator) and WireMirror (a low-latency Android screen-mirroring project).
+Personal portfolio for Muhammed Ameen K, a Computer Science student at the University of the People, based in Kannur, Kerala, India, aiming to become a Forward Deployed Engineer.
 
-**Live:** https://m-ameen-k.github.io/
+**Live:** https://m-ameen-k.github.io/my_portfolio/
 
 ## Stack
 
-No build step, no frameworks — plain HTML, CSS and JavaScript.
+Static site with no build step and no frameworks: plain HTML, CSS and JavaScript.
 
-- **Background** — a GPU-rendered particle galaxy built with [Three.js](https://threejs.org/) and a custom shader, layered over a static CSS nebula gradient. It loads after the rest of the page, and the site works fully without it if the script is blocked or fails to load.
-- **Fonts** — Unbounded for headings, Manrope for body text, via Google Fonts.
-- **Résumé** — generated on demand from the page's own content (name, About text, skills, contact links, and the top project cards), then laid out with dedicated print styles and handed to the browser's print dialog. Editing a project on the page keeps the résumé in sync automatically — no separate file to maintain.
-- **Accessibility** — a skip-to-content link, visible focus states, semantic sections, and full support for `prefers-reduced-motion` (turns off the boot animation, scroll reveals, and the galaxy's motion).
+- **Fonts:** Manrope via Google Fonts, with a system font fallback if the request fails.
+- **Motion:** small scroll-reveal and hover effects, fully disabled under `prefers-reduced-motion`.
+- **Accessibility:** skip link, semantic headings, visible focus rings, a labelled nav and quick-facts panel.
+- **SEO:** title, meta description, canonical URL, Open Graph and Twitter tags, inline SVG favicon and Person JSON-LD.
+
+## Sections
+
+- Hero with name, career target and quick facts
+- Projects: Deeds, Islamic Inheritance Calculator, Baith Al Hikma and learning tools
+- Skills grouped by type
+- About, education and experience
+- Contact links: email, LinkedIn and GitHub
 
 ## Local setup
 
-Clone the repo and open `index.html` directly, or serve it locally:
+Open `index.html` directly, or serve the folder:
 
 ```bash
 git clone https://github.com/m-ameen-k/my_portfolio.git
@@ -23,15 +31,21 @@ cd my_portfolio
 python3 -m http.server 8000
 ```
 
-Then visit `http://localhost:8000`. An internet connection is needed for the Google Fonts and Three.js includes.
+Then visit `http://localhost:8000`. No build step and no API keys are needed.
+
+## Adding a résumé PDF
+
+There is no résumé file in this repository yet, so the site has no download button. To add one:
+
+1. Put the real PDF in this folder as `resume.pdf`.
+2. Add a link in `index.html` where you want it, for example in the hero actions:
+
+```html
+<a class="btn ghost" href="resume.pdf" download>Download résumé (PDF)</a>
+```
+
+Update the README when the file exists.
 
 ## Deployment
 
-Static site, deployed with GitHub Pages from this repository.
-
-## Features
-
-- Responsive single-page layout with smooth-scroll section navigation
-- Scroll-triggered reveal animations, skipped entirely under reduced-motion
-- Auto-generated, print-ready résumé built straight from the live page content
-- Dark "galaxy" visual identity with a lavender accent
+Static site, deployed with GitHub Pages from this repository by `.github/workflows/pages.yml` on every push to `main`.

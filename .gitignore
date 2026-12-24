@@ -1,0 +1,12 @@
+# Freebuff Desktop project metadata
+.freebuff/
+
+# OS and editor files
+.DS_Store
+Thumbs.db
+*.swp
+.idea/
+.vscode/
+
+# Logs
+*.log
