@@ -4,19 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Muhammed Ameen K — Aspiring Forward Deployed Engineer</title>
-<meta name="description" content="Portfolio of Muhammed Ameen K, a Computer Science student in Kannur, Kerala, India, aiming to become a Forward Deployed Engineer. Projects, skills and contact.">
-<meta name="theme-color" content="#f8f7f3">
+<meta name="description" content="Portfolio of Muhammed Ameen K, a Computer Science student in Kannur, Kerala, India, aiming to become a Forward Deployed Engineer. Projects: Deeds, WireMirror, Baith Al Hikma and learning tools.">
+<meta name="theme-color" content="#07090f">
 <link rel="canonical" href="https://m-ameen-k.github.io/my_portfolio/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Muhammed Ameen K">
 <meta property="og:locale" content="en_IN">
 <meta property="og:title" content="Muhammed Ameen K — Aspiring Forward Deployed Engineer">
-<meta property="og:description" content="Computer Science student in Kannur, Kerala, India, aiming to become a Forward Deployed Engineer. Projects: Deeds, Islamic Inheritance Calculator and Baith Al Hikma.">
+<meta property="og:description" content="Computer Science student in Kannur, Kerala, India, aiming to become a Forward Deployed Engineer. Projects: Deeds, WireMirror, Baith Al Hikma and learning tools.">
 <meta property="og:url" content="https://m-ameen-k.github.io/my_portfolio/">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="Muhammed Ameen K — Aspiring Forward Deployed Engineer">
 <meta name="twitter:description" content="Computer Science student in Kannur, Kerala, India, aiming to become a Forward Deployed Engineer. Projects, skills and contact.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232347a0'/%3E%3Ctext x='16' y='22.5' font-size='18' font-weight='700' text-anchor='middle' fill='%23ffffff' font-family='Arial,sans-serif'%3EM%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23070b14'/%3E%3Ctext x='16' y='22.5' font-size='18' font-weight='700' text-anchor='middle' fill='%239ff5cf' font-family='Arial,sans-serif'%3EM%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap">
@@ -50,7 +50,7 @@
 
 <header class="bar">
   <div class="wrap bar-inner">
-    <a class="logo" href="#top">Ameen K</a>
+    <a class="logo" href="#top">Ameen K<span class="logo-dot" aria-hidden="true"></span></a>
     <nav class="nav" aria-label="Main sections">
       <a href="#work">Projects</a>
       <a href="#skills">Skills</a>
@@ -62,12 +62,15 @@
 
 <main id="main">
   <section class="hero" id="home" aria-labelledby="hero-title">
+    <canvas id="field" class="field" aria-hidden="true"></canvas>
+    <div class="hero-scrim" aria-hidden="true"></div>
+
     <div class="wrap hero-grid">
       <div class="hero-copy">
         <p class="eyebrow">Kannur, Kerala, India</p>
         <h1 id="hero-title">Muhammed Ameen K</h1>
         <p class="role">Computer Science student aiming to become a Forward Deployed Engineer.</p>
-        <p class="lede">I build practical software: an offline prayer and deed app, a three-language inheritance calculator and a campus library tool. I care about correct results, fast pages and clean interfaces.</p>
+        <p class="lede">I build practical software: an offline prayer and deed app, an Android-to-TV screen mirroring project in progress and a campus library tool. I care about correct results, fast pages and clean interfaces.</p>
         <div class="actions">
           <a class="btn primary" href="#work">See my projects</a>
           <a class="btn ghost" href="mailto:ameenkariot@gmail.com">
@@ -101,6 +104,10 @@
             <dd>Forward Deployed Engineer</dd>
           </div>
         </dl>
+        <p class="field-hint">
+          <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9 2 12l3 3"/><path d="m9 5 3-3 3 3"/><path d="m15 19-3 3-3-3"/><path d="m19 9 3 3-3 3"/><path d="M2 12h20"/><path d="M12 2v20"/></svg>
+          Drag the field to rotate the 3D lattice.
+        </p>
       </aside>
     </div>
   </section>
@@ -109,90 +116,103 @@
     <div class="wrap">
       <p class="kicker">Selected work</p>
       <h2 id="work-title">Projects</h2>
-      <p class="section-lead">Real tools I have built, with the problem each one solves and what came out of it.</p>
+      <p class="section-lead">Real tools I have built, shown with real previews, with the problem each one solves and what came out of it.</p>
 
       <div class="projects-grid">
         <article class="card reveal">
-          <div class="card-top">
-            <span class="chip private">Private app</span>
-            <span class="stack">Flutter · Dart · Android</span>
+          <div class="shot deeds-shot">
+            <img src="assets/deeds-today.webp" width="394" height="576" loading="lazy" decoding="async" alt="Deeds Today screen in English, with the Hijri date, prayer times, prayer streak and a daily deed.">
+            <img src="assets/deeds-today-prayers.webp" width="394" height="576" loading="lazy" decoding="async" alt="Deeds Today screen with the five daily prayers as cards and their rak'ah progress.">
+            <img src="assets/deeds-settings-malayalam.webp" width="394" height="576" loading="lazy" decoding="async" alt="Deeds settings screen in Malayalam, with city, Hijri date offset and prayer reminder options.">
           </div>
-          <h3>Deeds</h3>
-          <dl class="pr">
-            <div>
-              <dt>Problem</dt>
-              <dd>Tracking daily prayers and deeds should be private and work without an internet connection.</dd>
+          <div class="card-body">
+            <div class="card-top">
+              <span class="chip private">Private app</span>
+              <span class="stack">Flutter · Dart · Android</span>
             </div>
-            <div>
-              <dt>Result</dt>
-              <dd>An offline Flutter app for Android that tracks prayers and deeds in Arabic, English and Malayalam.</dd>
-            </div>
-          </dl>
-          <p class="card-note">Private project. The source code is not public.</p>
-        </article>
-
-        <article class="card reveal">
-          <div class="card-top">
-            <span class="chip live">Live</span>
-            <span class="stack">TypeScript · Web</span>
-          </div>
-          <h3>Islamic Inheritance Calculator</h3>
-          <dl class="pr">
-            <div>
-              <dt>Problem</dt>
-              <dd>Calculating Islamic inheritance (Fara'id) by hand is slow and easy to get wrong, with 25 heirs and special cases.</dd>
-            </div>
-            <div>
-              <dt>Result</dt>
-              <dd>A Shafi'i inheritance calculator that covers 25 heirs, awl, radd, tashih, Umariyyatain and Mushtaraka, with step-by-step explanations in English, Arabic and Malayalam.</dd>
-            </div>
-          </dl>
-          <div class="card-links">
-            <a class="btn primary sm" href="https://m-ameen-k.github.io/Islamic-Inheritance-Calculator/" target="_blank" rel="noopener">
-              Open live app
-              <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6"/><path d="M10 14 20 4"/><path d="M19 13v6a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h6"/></svg>
-            </a>
-            <a class="btn ghost sm" href="https://github.com/m-ameen-k/Islamic-Inheritance-Calculator" target="_blank" rel="noopener">
-              <svg class="ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.73.5.5 5.73.5 12c0 5.08 3.29 9.39 7.86 10.91.58.1.79-.25.79-.56 0-.27-.01-1.17-.02-2.12-3.2.7-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.56-.29-5.26-1.28-5.26-5.69 0-1.26.45-2.29 1.19-3.09-.12-.29-.52-1.47.11-3.06 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.8 0c2.2-1.49 3.17-1.18 3.17-1.18.64 1.59.24 2.77.12 3.06.74.8 1.19 1.83 1.19 3.09 0 4.42-2.7 5.4-5.27 5.68.41.36.78 1.06.78 2.14 0 1.54-.01 2.79-.01 3.17 0 .31.21.67.8.56A10.52 10.52 0 0 0 23.5 12C23.5 5.73 18.27.5 12 .5Z"/></svg>
-              View code
-            </a>
+            <h3>Deeds</h3>
+            <dl class="pr">
+              <div>
+                <dt>Problem</dt>
+                <dd>Tracking daily prayers and deeds should be private and work without an internet connection.</dd>
+              </div>
+              <div>
+                <dt>Result</dt>
+                <dd>An offline Flutter app for Android that tracks prayers and deeds in Arabic, English and Malayalam.</dd>
+              </div>
+            </dl>
+            <p class="card-note">Private project. The source code is not public.</p>
           </div>
         </article>
 
         <article class="card reveal">
-          <div class="card-top">
-            <span class="chip">Web tool</span>
-            <span class="stack">HTML · CSS · JavaScript</span>
+          <div class="shot">
+            <img src="assets/wiremirror.svg" width="1200" height="750" loading="lazy" decoding="async" alt="WireMirror architecture sketch: an Android phone captures its screen with MediaProjection and MediaCodec and sends it over USB cable or Wi-Fi LAN to an Android TV receiver.">
           </div>
-          <h3>Baith Al Hikma</h3>
-          <dl class="pr">
-            <div>
-              <dt>Problem</dt>
-              <dd>A campus library needs a practical management tool without a heavy setup.</dd>
+          <div class="card-body">
+            <div class="card-top">
+              <span class="chip wip">Work in progress</span>
+              <span class="stack">Kotlin · Android</span>
             </div>
-            <div>
-              <dt>Result</dt>
-              <dd>Baith Al Hikma, a campus library management tool built with plain HTML, CSS and JavaScript.</dd>
-            </div>
-          </dl>
+            <h3>WireMirror</h3>
+            <dl class="pr">
+              <div>
+                <dt>Problem</dt>
+                <dd>A phone screen should show on an Android TV with low lag, using a USB cable or the local Wi-Fi network.</dd>
+              </div>
+              <div>
+                <dt>Result</dt>
+                <dd>Early work in progress: a Kotlin phone app and Android TV receiver that capture and encode the screen with MediaProjection and MediaCodec, with WebRTC / UDP transport work.</dd>
+              </div>
+            </dl>
+            <p class="card-note">Early work in progress. Not finished and not available for download.</p>
+          </div>
         </article>
 
         <article class="card reveal">
-          <div class="card-top">
-            <span class="chip">Practice</span>
-            <span class="stack">Python · JavaScript</span>
+          <div class="shot">
+            <img src="assets/baith-dashboard.webp" width="1280" height="800" loading="lazy" decoding="async" alt="Baith Al Hikma library dashboard with totals for books, members, active checkouts and overdue books, plus a weekly checkouts chart.">
           </div>
-          <h3>Learning tools</h3>
-          <dl class="pr">
-            <div>
-              <dt>Problem</dt>
-              <dd>Small tasks are a good way to practice programming basics and new ideas.</dd>
+          <div class="card-body">
+            <div class="card-top">
+              <span class="chip">Library tool</span>
+              <span class="stack">HTML · CSS · JavaScript</span>
             </div>
-            <div>
-              <dt>Result</dt>
-              <dd>A set of small Python and JavaScript tools built while learning programming fundamentals.</dd>
+            <h3>Baith Al Hikma</h3>
+            <dl class="pr">
+              <div>
+                <dt>Problem</dt>
+                <dd>A campus library needs a practical management tool without a heavy setup.</dd>
+              </div>
+              <div>
+                <dt>Result</dt>
+                <dd>Baith Al Hikma, a campus library desk for books, members and checkouts, built with plain HTML, CSS and JavaScript.</dd>
+              </div>
+            </dl>
+          </div>
+        </article>
+
+        <article class="card reveal">
+          <div class="shot">
+            <img src="assets/learning-tools.svg" width="1200" height="750" loading="lazy" decoding="async" alt="Code preview of a small Python practice tool that loads prayer status from a JSON file and marks prayers as done.">
+          </div>
+          <div class="card-body">
+            <div class="card-top">
+              <span class="chip">Practice</span>
+              <span class="stack">Python · JavaScript</span>
             </div>
-          </dl>
+            <h3>Learning tools</h3>
+            <dl class="pr">
+              <div>
+                <dt>Problem</dt>
+                <dd>Small tasks are a good way to practice programming basics and new ideas.</dd>
+              </div>
+              <div>
+                <dt>Result</dt>
+                <dd>A set of small Python and JavaScript tools built while learning programming fundamentals.</dd>
+              </div>
+            </dl>
+          </div>
         </article>
       </div>
     </div>
@@ -211,15 +231,20 @@
             <li>JavaScript</li>
             <li>Python</li>
             <li>Dart</li>
+            <li>Kotlin</li>
             <li>HTML</li>
             <li>CSS</li>
           </ul>
         </div>
         <div class="skill-group reveal">
-          <h3>Mobile &amp; apps</h3>
+          <h3>Mobile &amp; media</h3>
           <ul class="tags">
             <li>Flutter</li>
             <li>Android</li>
+            <li>Android TV</li>
+            <li>MediaProjection</li>
+            <li>MediaCodec</li>
+            <li>WebRTC</li>
           </ul>
         </div>
         <div class="skill-group reveal">
@@ -243,7 +268,7 @@
       <div class="about-grid">
         <div class="about-text reveal">
           <p>I am Muhammed Ameen K, a Computer Science student at the University of the People, based in Kannur, Kerala, India. I learn software development by building real projects, and I care about getting the details right: correct results, fast pages and clean interfaces.</p>
-          <p>My career target is Forward Deployed Engineering. I want to work close to the people who use the software, understand their problem and ship the tool that solves it. I am building toward that goal through projects like Deeds, the Islamic Inheritance Calculator and Baith Al Hikma.</p>
+          <p>My career target is Forward Deployed Engineering. I want to work close to the people who use the software, understand their problem and ship the tool that solves it. I am building toward that goal through projects like Deeds, WireMirror and Baith Al Hikma.</p>
           <p>I also test mobile apps on Tester Work, which keeps me looking at software from the user's side.</p>
         </div>
 

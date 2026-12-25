@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" role="img" aria-label="WireMirror architecture sketch: an Android phone captures its screen with MediaProjection and MediaCodec and sends it over USB cable or Wi-Fi LAN to an Android TV receiver. Early work in progress.">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0d1424"/>
+      <stop offset="1" stop-color="#080c16"/>
+    </linearGradient>
+    <linearGradient id="screen" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#143a44"/>
+      <stop offset="1" stop-color="#0d2338"/>
+    </linearGradient>
+    <linearGradient id="tv" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1a3550"/>
+      <stop offset="1" stop-color="#0e1c30"/>
+    </linearGradient>
+    <linearGradient id="beam" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#9ff5cf"/>
+      <stop offset="1" stop-color="#7aa7ff"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#9ff5cf" stop-opacity=".22"/>
+      <stop offset="1" stop-color="#9ff5cf" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse">
+      <path d="M48 0H0V48" fill="none" stroke="#ffffff" stroke-opacity=".035"/>
+    </pattern>
+  </defs>
+
+  <rect width="1200" height="750" fill="url(#bg)"/>
+  <rect width="1200" height="750" fill="url(#grid)"/>
+  <ellipse cx="600" cy="380" rx="520" ry="300" fill="url(#glow)"/>
+
+  <text x="64" y="74" fill="#9ff5cf" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="20" font-weight="700" letter-spacing="4">ARCHITECTURE SKETCH</text>
+  <rect x="876" y="44" width="260" height="42" rx="21" fill="#2a2410" stroke="#6b5a1e" stroke-width="1.5"/>
+  <text x="1006" y="71" fill="#f2d48a" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="16" font-weight="700" letter-spacing="2" text-anchor="middle">EARLY WORK IN PROGRESS</text>
+
+  <!-- Phone -->
+  <rect x="108" y="150" width="224" height="424" rx="36" fill="#101a2e" stroke="#2e3f63" stroke-width="3"/>
+  <rect x="127" y="176" width="186" height="346" rx="18" fill="url(#screen)"/>
+  <rect x="190" y="163" width="60" height="7" rx="3.5" fill="#22314f"/>
+  <rect x="145" y="200" width="150" height="70" rx="12" fill="#ffffff" fill-opacity=".10"/>
+  <circle cx="172" cy="222" r="10" fill="#9ff5cf" fill-opacity=".85"/>
+  <rect x="192" y="214" width="78" height="8" rx="4" fill="#ffffff" fill-opacity=".55"/>
+  <rect x="192" y="230" width="52" height="7" rx="3.5" fill="#ffffff" fill-opacity=".28"/>
+  <rect x="145" y="286" width="150" height="36" rx="10" fill="#ffffff" fill-opacity=".08"/>
+  <rect x="145" y="332" width="150" height="36" rx="10" fill="#ffffff" fill-opacity=".08"/>
+  <rect x="145" y="378" width="150" height="36" rx="10" fill="#ffffff" fill-opacity=".08"/>
+  <rect x="145" y="434" width="94" height="28" rx="14" fill="#9ff5cf" fill-opacity=".22"/>
+  <text x="192" y="453" fill="#c8fbe6" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="14" font-weight="600" text-anchor="middle">Capturing</text>
+  <circle cx="284" cy="448" r="5" fill="#9ff5cf"/>
+  <text x="220" y="618" fill="#c8d2e4" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="19" font-weight="700" letter-spacing="3" text-anchor="middle">ANDROID PHONE</text>
+  <text x="220" y="646" fill="#8b97ad" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="16" text-anchor="middle">MediaProjection + MediaCodec</text>
+
+  <!-- Link -->
+  <path d="M352 356 H 800" fill="none" stroke="url(#beam)" stroke-width="3.5" stroke-dasharray="12 11" stroke-linecap="round"/>
+  <path d="M800 344 L824 356 L800 368 Z" fill="#7aa7ff"/>
+  <text x="580" y="322" fill="#f4f7fb" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="24" font-weight="700" text-anchor="middle">USB cable</text>
+  <text x="580" y="400" fill="#9ff5cf" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="24" font-weight="700" text-anchor="middle">Wi-Fi LAN</text>
+  <text x="580" y="432" fill="#8b97ad" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="16" text-anchor="middle">low-lag video stream</text>
+
+  <!-- TV -->
+  <rect x="834" y="212" width="304" height="196" rx="14" fill="#101a2e" stroke="#2e3f63" stroke-width="3"/>
+  <rect x="852" y="230" width="268" height="160" rx="7" fill="url(#tv)"/>
+  <rect x="874" y="258" width="104" height="76" rx="8" fill="#ffffff" fill-opacity=".12"/>
+  <rect x="994" y="258" width="104" height="34" rx="8" fill="#9ff5cf" fill-opacity=".18"/>
+  <rect x="994" y="300" width="104" height="34" rx="8" fill="#7aa7ff" fill-opacity=".20"/>
+  <rect x="874" y="348" width="224" height="10" rx="5" fill="#ffffff" fill-opacity=".18"/>
+  <rect x="962" y="408" width="48" height="26" fill="#101a2e" stroke="#2e3f63" stroke-width="3"/>
+  <rect x="924" y="434" width="124" height="8" rx="4" fill="#2e3f63"/>
+  <text x="986" y="486" fill="#c8d2e4" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="19" font-weight="700" letter-spacing="3" text-anchor="middle">ANDROID TV</text>
+  <text x="986" y="514" fill="#8b97ad" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="16" text-anchor="middle">decoder + TV screen</text>
+
+  <text x="600" y="710" fill="#8b97ad" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="20" font-weight="600" letter-spacing="1" text-anchor="middle">Kotlin · MediaProjection · MediaCodec · WebRTC / UDP</text>
+</svg>
