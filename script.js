@@ -80,34 +80,42 @@
   window.addEventListener("resize", updateNav, { passive: true });
   updateNav();
 
-  /* Card sheen follows the pointer on fine pointers only. */
+  /* Card sheen and a slight tilt follow the pointer on fine pointers only. */
   if (!reduce && fine) {
     [].slice.call(document.querySelectorAll(".card")).forEach(function (card) {
       card.addEventListener("pointermove", function (e) {
         var r = card.getBoundingClientRect();
+        var w = Math.max(1, r.width);
+        var h = Math.max(1, r.height);
+        var x = (e.clientX - r.left) / w;
+        var y = (e.clientY - r.top) / h;
         card.style.setProperty("--mx", e.clientX - r.left + "px");
         card.style.setProperty("--my", e.clientY - r.top + "px");
+        card.style.setProperty("--rx", (-(y - 0.5) * 5).toFixed(2) + "deg");
+        card.style.setProperty("--ry", ((x - 0.5) * 6).toFixed(2) + "deg");
+      });
+      card.addEventListener("pointerleave", function () {
+        card.style.setProperty("--rx", "0deg");
+        card.style.setProperty("--ry", "0deg");
       });
     });
   }
 
-  /* 3D lattice field in the hero.
+  /* 3D lattice field behind the whole page.
      Drawn with plain Canvas 2D: no libraries, no WebGL, no network.
+     - It is fixed behind every section and keeps running while you scroll.
      - Pointer (fine pointers only) tilts the field and moves a soft light.
      - Dragging anywhere on the field rotates it (mouse and touch).
      - Reduced motion: one still frame, no loop, no pointer effects.
-     - The loop pauses when the hero is off screen or the tab is hidden. */
+     - The browser pauses the loop in hidden tabs; nothing else stops it. */
   var canvas = document.getElementById("field");
-  var hero = document.getElementById("home");
 
-  if (canvas && hero && canvas.getContext) {
+  if (canvas && canvas.getContext) {
     var ctx = canvas.getContext("2d");
     var W = 0;
     var H = 0;
     var cols = 30;
     var rows = 16;
-    var running = false;
-    var inView = true;
     var raf = 0;
     var t0 = performance.now();
     var lastFrame = 0;
@@ -119,11 +127,13 @@
 
     var ptr = { active: false, nx: 0, ny: 0, x: 0, y: 0 };
     var drag = { active: false, id: null, x: 0, y: 0 };
+    var meteors = [];
+    var pulseAt = -10000;
+    var keys = "";
 
     function resize() {
-      var r = hero.getBoundingClientRect();
-      W = Math.max(1, r.width);
-      H = Math.max(1, r.height);
+      W = Math.max(1, window.innerWidth);
+      H = Math.max(1, window.innerHeight);
       var dpr = Math.min(window.devicePixelRatio || 1, W < 720 ? 1.25 : 1.5);
       canvas.width = Math.round(W * dpr);
       canvas.height = Math.round(H * dpr);
@@ -133,7 +143,24 @@
       cols = narrow ? 22 : 34;
       rows = narrow ? 15 : 18;
 
-      if (!running) draw(performance.now());
+      if (reduce) draw(performance.now());
+    }
+
+    function spawnMeteor(delay) {
+      var dir = Math.random() < 0.5 ? 1 : -1;
+      var startX = dir === 1 ? -80 : W + 80;
+      var startY = H * (0.06 + Math.random() * 0.3);
+      var length = W * (0.55 + Math.random() * 0.25);
+      var drop = H * (0.2 + Math.random() * 0.16);
+      meteors.push({
+        x0: startX,
+        y0: startY,
+        dx: dir * length,
+        dy: drop,
+        born: performance.now() + (delay || 0),
+        dur: 900 + Math.random() * 500
+      });
+      if (meteors.length > 10) meteors.shift();
     }
 
     function draw(now) {
@@ -141,13 +168,17 @@
       ctx.clearRect(0, 0, W, H);
 
       var narrow = W < 760;
-      var cx = narrow ? W * 0.5 : W * 0.72;
-      var cy = narrow ? H * 0.64 : H * 0.5;
-      var unit = narrow ? W * 0.42 : Math.min(W * 0.42, H * 0.74);
+      var cx = W * (narrow ? 0.5 : 0.66);
+      var cy = H * 0.5;
+      var unit = narrow
+        ? Math.min(W * 0.46, H * 0.5)
+        : Math.min(W * 0.42, H * 0.72);
 
       var pointerYaw = ptr.active && fine ? ptr.nx * 0.22 : 0;
       var pointerPitch = ptr.active && fine ? -ptr.ny * 0.12 : 0;
       var drift = reduce ? 0 : Math.sin(t * 0.14) * 0.1;
+      var pulseAge = (now - pulseAt) / 1000;
+      var rippleOn = !reduce && pulseAge >= 0 && pulseAge < 2;
 
       var y = yaw + pointerYaw + drift;
       var p = Math.max(0.1, Math.min(1.05, pitch + pointerPitch));
@@ -179,6 +210,14 @@
             wave += 0.34 * Math.exp(-(dx * dx + dz * dz) * 2.4);
           }
 
+          if (rippleOn) {
+            var dist = Math.sqrt(u * u + v * v);
+            var ring =
+              Math.sin(dist * 7 - pulseAge * 8) *
+              Math.exp(-Math.pow((dist - pulseAge * 1.25) * 2.2, 2));
+            wave += ring * 0.7 * (1 - pulseAge / 2);
+          }
+
           var wy = wave;
 
           var x1 = wx * cosY - wz * sinY;
@@ -198,12 +237,16 @@
           var near = Math.max(0, Math.min(1, (s - 0.55) / 0.75));
           var lift = Math.max(0, Math.min(1, (wave + 0.25) * 1.8));
           var size = 1.1 + near * 2.1 + lift * 0.6;
-          var alpha = Math.min(1, 0.3 + near * 0.62 + lift * 0.25);
+          var alpha = Math.min(
+            0.95,
+            (0.28 + near * 0.58 + lift * 0.22) * 0.86
+          );
 
           var r1 = Math.round(122 + (159 - 122) * lift);
           var g1 = Math.round(167 + (245 - 167) * lift);
           var b1 = Math.round(255 + (207 - 255) * lift);
-          ctx.fillStyle = "rgba(" + r1 + "," + g1 + "," + b1 + "," + alpha.toFixed(3) + ")";
+          ctx.fillStyle =
+            "rgba(" + r1 + "," + g1 + "," + b1 + "," + alpha.toFixed(3) + ")";
           ctx.beginPath();
           ctx.arc(px, py, size, 0, 6.2832);
           ctx.fill();
@@ -211,16 +254,50 @@
       }
 
       if (ptr.active && fine) {
-        var g = ctx.createRadialGradient(ptr.x, ptr.y, 0, ptr.x, ptr.y, 300);
-        g.addColorStop(0, "rgba(159,245,207,0.16)");
-        g.addColorStop(1, "rgba(159,245,207,0)");
-        ctx.fillStyle = g;
+        var glow = ctx.createRadialGradient(ptr.x, ptr.y, 0, ptr.x, ptr.y, 300);
+        glow.addColorStop(0, "rgba(159,245,207,0.14)");
+        glow.addColorStop(1, "rgba(159,245,207,0)");
+        ctx.fillStyle = glow;
         ctx.fillRect(ptr.x - 300, ptr.y - 300, 600, 600);
+      }
+
+      if (!reduce && meteors.length) {
+        for (var m = meteors.length - 1; m >= 0; m--) {
+          var mt = meteors[m];
+          var age = now - mt.born;
+          if (age < 0) continue;
+          var prog = age / mt.dur;
+          if (prog >= 1) {
+            meteors.splice(m, 1);
+            continue;
+          }
+          var hx = mt.x0 + mt.dx * prog;
+          var hy = mt.y0 + mt.dy * prog;
+          var tail = Math.max(0, prog - 0.16);
+          var tx = mt.x0 + mt.dx * tail;
+          var ty = mt.y0 + mt.dy * tail;
+          var ma = Math.sin(Math.PI * prog);
+
+          var streak = ctx.createLinearGradient(tx, ty, hx, hy);
+          streak.addColorStop(0, "rgba(122,167,255,0)");
+          streak.addColorStop(1, "rgba(159,245,207," + (ma * 0.9).toFixed(3) + ")");
+          ctx.strokeStyle = streak;
+          ctx.lineWidth = 2;
+          ctx.lineCap = "round";
+          ctx.beginPath();
+          ctx.moveTo(tx, ty);
+          ctx.lineTo(hx, hy);
+          ctx.stroke();
+
+          ctx.fillStyle = "rgba(244,247,251," + (ma * 0.95).toFixed(3) + ")";
+          ctx.beginPath();
+          ctx.arc(hx, hy, 1.9, 0, 6.2832);
+          ctx.fill();
+        }
       }
     }
 
     function frame(now) {
-      if (!running) return;
       raf = window.requestAnimationFrame(frame);
       if (now - lastFrame < 33) return;
       lastFrame = now;
@@ -228,18 +305,6 @@
       yaw += (targetYaw - yaw) * 0.07;
       pitch += (targetPitch - pitch) * 0.07;
       draw(now);
-    }
-
-    function setRunning(on) {
-      on = on && !reduce && inView && !document.hidden;
-      if (on === running) return;
-      running = on;
-      if (running) {
-        lastFrame = 0;
-        raf = window.requestAnimationFrame(frame);
-      } else {
-        window.cancelAnimationFrame(raf);
-      }
     }
 
     if (!reduce) {
@@ -257,24 +322,27 @@
         }
       });
 
-      canvas.addEventListener("pointermove", function (e) {
-        var r = canvas.getBoundingClientRect();
-        if (e.pointerType !== "touch") {
-          ptr.active = true;
-          ptr.x = e.clientX - r.left;
-          ptr.y = e.clientY - r.top;
-          ptr.nx = (ptr.x / Math.max(1, r.width)) * 2 - 1;
-          ptr.ny = (ptr.y / Math.max(1, r.height)) * 2 - 1;
-        }
-        if (drag.active && e.pointerId === drag.id) {
-          var dx = e.clientX - drag.x;
-          var dy = e.clientY - drag.y;
-          drag.x = e.clientX;
-          drag.y = e.clientY;
-          targetYaw += dx * 0.007;
-          targetPitch = Math.max(0.12, Math.min(1, targetPitch + dy * 0.004));
-        }
-      });
+      window.addEventListener(
+        "pointermove",
+        function (e) {
+          if (e.pointerType !== "touch") {
+            ptr.active = true;
+            ptr.x = e.clientX;
+            ptr.y = e.clientY;
+            ptr.nx = (e.clientX / Math.max(1, W)) * 2 - 1;
+            ptr.ny = (e.clientY / Math.max(1, H)) * 2 - 1;
+          }
+          if (drag.active && e.pointerId === drag.id) {
+            var dx = e.clientX - drag.x;
+            var dy = e.clientY - drag.y;
+            drag.x = e.clientX;
+            drag.y = e.clientY;
+            targetYaw += dx * 0.007;
+            targetPitch = Math.max(0.12, Math.min(1, targetPitch + dy * 0.004));
+          }
+        },
+        { passive: true }
+      );
 
       function endDrag(e) {
         if (!drag.active || (e && e.pointerId !== drag.id)) return;
@@ -283,30 +351,61 @@
         canvas.classList.remove("dragging");
       }
 
-      canvas.addEventListener("pointerup", endDrag);
-      canvas.addEventListener("pointercancel", endDrag);
-      canvas.addEventListener("pointerleave", function (e) {
-        if (e.pointerType !== "touch") ptr.active = false;
+      window.addEventListener("pointerup", endDrag);
+      window.addEventListener("pointercancel", endDrag);
+      window.addEventListener("blur", function () {
+        ptr.active = false;
+        endDrag(null);
+      });
+      document.documentElement.addEventListener("mouseleave", function () {
+        ptr.active = false;
       });
 
-      if ("IntersectionObserver" in window) {
-        new IntersectionObserver(
-          function (entries) {
-            inView = entries[0].isIntersecting;
-            setRunning(true);
-          },
-          { threshold: 0.02 }
-        ).observe(hero);
+      /* Small hidden moments, with no labels. */
+      var logo = document.querySelector(".logo");
+      if (logo) {
+        logo.addEventListener("click", function () {
+          spawnMeteor(0);
+          spawnMeteor(170);
+        });
       }
 
-      document.addEventListener("visibilitychange", function () {
-        setRunning(true);
+      var monogram = document.querySelector(".monogram");
+      if (monogram) {
+        monogram.addEventListener("click", function () {
+          pulseAt = performance.now();
+        });
+      }
+
+      window.addEventListener("keydown", function (e) {
+        if (e.ctrlKey || e.metaKey || e.altKey) return;
+        var target = e.target;
+        if (
+          target &&
+          (target.tagName === "INPUT" ||
+            target.tagName === "TEXTAREA" ||
+            target.isContentEditable)
+        ) {
+          return;
+        }
+        if (typeof e.key !== "string" || !/^[a-zA-Z]$/.test(e.key)) return;
+        keys = (keys + e.key.toLowerCase()).slice(-9);
+        if (keys === "kozhikode") {
+          keys = "";
+          for (var k = 0; k < 5; k++) spawnMeteor(k * 170);
+        }
       });
+
+      document.addEventListener("visibilitychange", function () {
+        if (!document.hidden) lastFrame = 0;
+      });
+
+      raf = window.requestAnimationFrame(frame);
     }
 
     window.addEventListener("resize", resize, { passive: true });
+    window.addEventListener("orientationchange", resize, { passive: true });
     window.addEventListener("load", resize);
     resize();
-    setRunning(true);
   }
 })();
