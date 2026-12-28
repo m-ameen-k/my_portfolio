@@ -4,18 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Muhammed Ameen K — Aspiring Forward Deployed Engineer</title>
-<meta name="description" content="Portfolio of Muhammed Ameen K, a Computer Science student in Kozhikode, Kerala, India, aiming to become a Forward Deployed Engineer. Projects: Deeds, WireMirror, Baith Al Hikma and learning tools.">
+<meta name="description" content="Portfolio of Muhammed Ameen K, a Computer Science student in Kozhikode, India, building offline-first apps and low-latency Android tools.">
 <meta name="theme-color" content="#07090f">
 <link rel="canonical" href="https://m-ameen-k.github.io/my_portfolio/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Muhammed Ameen K">
 <meta property="og:locale" content="en_IN">
 <meta property="og:title" content="Muhammed Ameen K — Aspiring Forward Deployed Engineer">
-<meta property="og:description" content="Computer Science student in Kozhikode, Kerala, India, aiming to become a Forward Deployed Engineer. Projects: Deeds, WireMirror, Baith Al Hikma and learning tools.">
+<meta property="og:description" content="Offline-first apps and low-latency Android tools. Case studies: Deeds, WireMirror, Baith Al Hikma and Learning tools.">
 <meta property="og:url" content="https://m-ameen-k.github.io/my_portfolio/">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="Muhammed Ameen K — Aspiring Forward Deployed Engineer">
-<meta name="twitter:description" content="Computer Science student in Kozhikode, Kerala, India, aiming to become a Forward Deployed Engineer. Projects, skills and contact.">
+<meta name="twitter:description" content="Offline-first apps and low-latency Android tools. Case studies: Deeds, WireMirror, Baith Al Hikma and Learning tools.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23070b14'/%3E%3Ctext x='16' y='22.5' font-size='18' font-weight='700' text-anchor='middle' fill='%239ff5cf' font-family='Arial,sans-serif'%3EM%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -51,11 +51,12 @@
 
 <header class="bar">
   <div class="wrap bar-inner">
-    <a class="logo" href="#top">Ameen K<span class="logo-dot" aria-hidden="true"></span></a>
-    <nav class="nav" aria-label="Main sections">
-      <a href="#work">Projects</a>
-      <a href="#skills">Skills</a>
+    <a class="logo" href="#top" aria-label="Ameen K, back to top">Ameen K<span class="logo-dot" aria-hidden="true"></span></a>
+    <nav class="nav" aria-label="Main">
+      <a href="#work">Work</a>
       <a href="#about">About</a>
+      <a href="https://github.com/m-ameen-k" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://www.linkedin.com/in/muhammad-ameen-k-2400183aa/" target="_blank" rel="noopener">LinkedIn</a>
       <a href="#contact">Contact</a>
     </nav>
   </div>
@@ -67,12 +68,11 @@
 
     <div class="wrap hero-grid">
       <div class="hero-copy">
-        <p class="eyebrow">Kozhikode, Kerala, India</p>
-        <h1 id="hero-title">Muhammed Ameen K</h1>
-        <p class="role">Computer Science student aiming to become a Forward Deployed Engineer.</p>
-        <p class="lede">I build practical software: an offline prayer and deed app, an Android-to-TV screen mirroring project in progress and a campus library tool. I care about correct results, fast pages and clean interfaces.</p>
+        <p class="eyebrow">Muhammed Ameen K · Kozhikode, Kerala, India</p>
+        <h1 id="hero-title">I build offline-first apps and low-latency Android tools.</h1>
+        <p class="lede">Computer Science student in Kozhikode, Kerala, building tested software for phones, the web and the local network.</p>
         <div class="actions">
-          <a class="btn primary" href="#work">See my projects</a>
+          <a class="btn primary" href="#work">See the work</a>
           <a class="btn ghost" href="mailto:ameenkariot@gmail.com">
             <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
             Email me
@@ -111,102 +111,199 @@
   <section class="section" id="work" aria-labelledby="work-title">
     <div class="wrap">
       <p class="kicker">Selected work</p>
-      <h2 id="work-title">Projects</h2>
-      <p class="section-lead">Real tools I have built, shown with real previews, with the problem each one solves and what came out of it.</p>
+      <h2 id="work-title">Work</h2>
+      <p class="section-lead">Four projects as short case studies: what each one is, what I built, the choices behind it and what is still missing.</p>
 
-      <div class="projects-grid">
-        <article class="card reveal">
-          <div class="shot deeds-shot">
+      <div class="cases">
+        <article class="case reveal" id="deeds" aria-labelledby="deeds-title">
+          <div class="case-media shot deeds-shot">
             <img src="assets/deeds-today.webp" width="540" height="900" loading="lazy" decoding="async" alt="Deeds Today screen: a painted sunset sky with the Hijri date, the five prayer times, the prayer streak card and a Monday fast card.">
             <img src="assets/deeds-prayers.webp" width="540" height="900" loading="lazy" decoding="async" alt="Deeds Today screen scrolled to the prayer cards: Fajr on a night sky, Dhuhr on a blue day sky and Asr on an orange sky, with 5 of 5 prayers marked.">
             <img src="assets/deeds-dashboard.webp" width="540" height="900" loading="lazy" decoding="async" alt="Deeds Dashboard: the prayer streak card and the five prayers, each with its state (Jamaat or Alone) for the day.">
           </div>
-          <div class="card-body">
-            <div class="card-top">
-              <span class="chip private">Private app</span>
-              <span class="stack">Flutter · Dart · Android</span>
-            </div>
-            <h3>Deeds</h3>
-            <dl class="pr">
+          <div class="case-body">
+            <p class="case-tag"><span class="chip private">Private app</span></p>
+            <h3 id="deeds-title">Deeds</h3>
+            <p class="case-intro">An offline prayer and habit tracker for Android, for Muslims who want to keep their daily prayers and deeds private and available without an internet connection.</p>
+            <dl class="case-facts">
               <div>
-                <dt>Problem</dt>
-                <dd>Tracking daily prayers and deeds should be private and work without an internet connection.</dd>
+                <dt>Role</dt>
+                <dd>Solo developer.</dd>
+              </div>
+              <div>
+                <dt>What I built</dt>
+                <dd>
+                  <ul>
+                    <li>A Flutter app for Android for daily prayers, deeds with targets, streaks, challenges, adhkar and Hijri dates, in English, Arabic and Malayalam.</li>
+                    <li>A local SQLite database on the phone. No account, no ads and no network calls.</li>
+                    <li><strong>38 tests</strong> pass with <code>flutter test</code>.</li>
+                  </ul>
+                </dd>
+              </div>
+              <div>
+                <dt>Decisions</dt>
+                <dd>
+                  <ul>
+                    <li>I used sqflite instead of drift. The schema is small, so a code-generation step would add work without helping.</li>
+                    <li>Streaks are calculated from the saved entries every time a screen opens, not stored. That keeps every streak value in step with the entries.</li>
+                  </ul>
+                </dd>
               </div>
               <div>
                 <dt>Result</dt>
-                <dd>An offline Flutter app for Android that tracks prayers and deeds in Arabic, English and Malayalam.</dd>
+                <dd>A working offline Android app in three languages, with 38 passing tests.</dd>
+              </div>
+              <div>
+                <dt>Limitation</dt>
+                <dd>All data stays on one phone. There is no account, cloud backup or sync between devices.</dd>
+              </div>
+              <div>
+                <dt>Links</dt>
+                <dd>Private project. No public code or demo yet.</dd>
               </div>
             </dl>
-            <p class="card-note">Private project. The source code is not public.</p>
           </div>
         </article>
 
-        <article class="card reveal">
-          <div class="shot wire-shot">
+        <article class="case reveal" id="wiremirror" aria-labelledby="wiremirror-title">
+          <div class="case-media shot wire-shot">
             <img class="wm-phone" src="assets/wiremirror-phone.webp" width="540" height="900" loading="lazy" decoding="async" alt="WireMirror phone app in a dark theme with a blue accent: connection status, your TV, audio switch, USB, Wi-Fi and Auto link selector, and the Start mirroring button.">
             <img class="wm-tv" src="assets/wiremirror-tv.webp" width="1280" height="720" loading="lazy" decoding="async" alt="WireMirror TV app ready screen in a dark theme: the TV name, Ready to receive, a USB cable card and the Connection details button.">
           </div>
-          <div class="card-body">
-            <div class="card-top">
-              <span class="chip wip">Work in progress</span>
-              <span class="stack">Kotlin · Android</span>
-            </div>
-            <h3>WireMirror</h3>
-            <dl class="pr">
+          <div class="case-body">
+            <p class="case-tag"><span class="chip wip">Work in progress</span></p>
+            <h3 id="wiremirror-title">WireMirror</h3>
+            <p class="case-intro">A screen mirror that sends an Android phone's screen and app audio to an Android TV over a USB cable or the local Wi-Fi, for people who want a low-lag view on a TV without accounts or paid services.</p>
+            <dl class="case-facts">
               <div>
-                <dt>Problem</dt>
-                <dd>A phone screen should show on an Android TV with low lag, using a USB cable or the local Wi-Fi network.</dd>
+                <dt>Role</dt>
+                <dd>Solo developer.</dd>
+              </div>
+              <div>
+                <dt>What I built</dt>
+                <dd>
+                  <ul>
+                    <li>Two Kotlin apps, a phone sender and an Android TV receiver, with a shared protocol module.</li>
+                    <li>Screen capture with MediaProjection, H.264 encoding with MediaCodec, app audio with AudioPlaybackCapture, and a raw UDP transport with resends for missing packets.</li>
+                    <li>USB, Wi-Fi and Auto link modes. With USB tethering on, the phone finds the TV by itself; Auto falls back to Wi-Fi or the saved TV.</li>
+                    <li><strong>55 protocol unit tests.</strong> The apps are tested with Waydroid as the phone and the Android TV emulator as the TV.</li>
+                  </ul>
+                </dd>
+              </div>
+              <div>
+                <dt>Decisions</dt>
+                <dd>
+                  <ul>
+                    <li>USB comes first, then Wi-Fi. A cable avoids Wi-Fi congestion; when no USB TV answers, Auto falls back instead of failing.</li>
+                    <li>The TV keeps only the newest complete frame and waits for a keyframe after a loss, instead of building a queue. Dropping stale frames keeps delay from growing.</li>
+                  </ul>
+                </dd>
               </div>
               <div>
                 <dt>Result</dt>
-                <dd>Early work in progress: a Kotlin phone app and Android TV receiver that capture and encode the screen with MediaProjection and MediaCodec, with WebRTC / UDP transport work.</dd>
+                <dd>Screen streaming, app audio and rotation handling work end to end on the test rig. Measured there over 940 frames at 1280×720, 30 fps and 4 Mbps: <strong>87 ms average, 305 ms worst</strong>. The figure includes both emulators and a software encoder, so it is not a real phone and TV number.</dd>
+              </div>
+              <div>
+                <dt>Limitation</dt>
+                <dd>Early work in progress, debug builds only. It has not run on a physical phone and TV yet, USB mode is only partly checked, and finding TVs on a real Wi-Fi network is not verified.</dd>
+              </div>
+              <div>
+                <dt>Links</dt>
+                <dd>No public code or download yet.</dd>
               </div>
             </dl>
-            <p class="card-note">Early work in progress. Not finished and not available for download.</p>
           </div>
         </article>
 
-        <article class="card reveal">
-          <div class="shot">
+        <article class="case reveal" id="baith-al-hikma" aria-labelledby="baith-title">
+          <div class="case-media shot">
             <img src="assets/baith-dashboard.webp" width="1280" height="800" loading="lazy" decoding="async" alt="Baith Al Hikma library dashboard in a dark teal theme: totals for books, members, active checkouts and overdue books, a weekly checkouts chart, daily activity and a checkout heatmap.">
           </div>
-          <div class="card-body">
-            <div class="card-top">
-              <span class="chip">Library tool</span>
-              <span class="stack">HTML · CSS · JavaScript</span>
-            </div>
-            <h3>Baith Al Hikma</h3>
-            <dl class="pr">
+          <div class="case-body">
+            <p class="case-tag"><span class="chip">Library tool</span></p>
+            <h3 id="baith-title">Baith Al Hikma</h3>
+            <p class="case-intro">A library desk web app for a college library, for library staff who keep a book catalogue, members and loans in order on one or two PCs without a heavy setup.</p>
+            <dl class="case-facts">
               <div>
-                <dt>Problem</dt>
-                <dd>A campus library needs a practical management tool without a heavy setup.</dd>
+                <dt>Role</dt>
+                <dd>Solo developer.</dd>
+              </div>
+              <div>
+                <dt>What I built</dt>
+                <dd>
+                  <ul>
+                    <li>A plain HTML, CSS and JavaScript app for the dashboard, book catalogue, members, checkouts, metadata lists, CSV import and export, undo and safety copies.</li>
+                    <li>Offline mode that keeps the library in the browser vault, and a small local Node server with SQLite (node:sqlite) so two staff PCs share one dataset.</li>
+                    <li><strong>103 tests pass</strong> with <code>npm test</code>.</li>
+                  </ul>
+                </dd>
+              </div>
+              <div>
+                <dt>Decisions</dt>
+                <dd>
+                  <ul>
+                    <li>Offline first. Opened as a file, the app needs no install and no server. Two PCs can share the same data only when one PC runs the local server on the same network.</li>
+                    <li>The server uses Node's built-in SQLite module, so it runs with no runtime packages. The trade-off is that it needs Node.js 24 or newer.</li>
+                  </ul>
+                </dd>
               </div>
               <div>
                 <dt>Result</dt>
-                <dd>Baith Al Hikma, a campus library desk for books, members and checkouts, built with plain HTML, CSS and JavaScript.</dd>
+                <dd>A full library desk that runs offline and in shared mode, with backup and restore, CSV import and export, and 103 passing tests.</dd>
+              </div>
+              <div>
+                <dt>Limitation</dt>
+                <dd>There is no public demo or hosted copy. Shared mode stops if the server PC is off; changes stay in the window and are sent when the server returns.</dd>
+              </div>
+              <div>
+                <dt>Links</dt>
+                <dd>No public demo or code yet.</dd>
               </div>
             </dl>
           </div>
         </article>
 
-        <article class="card reveal">
-          <div class="shot">
+        <article class="case reveal" id="learning-tools" aria-labelledby="learning-title">
+          <div class="case-media shot">
             <img src="assets/learning-tools.svg" width="1200" height="750" loading="lazy" decoding="async" alt="Terminal session of the Learning tools Python program: it lists the five prayers, marks Fajr and Asr as done and shows the daily total going from 0/5 to 2/5.">
           </div>
-          <div class="card-body">
-            <div class="card-top">
-              <span class="chip">Python tool</span>
-              <span class="stack">Python · JSON</span>
-            </div>
-            <h3>Learning tools</h3>
-            <dl class="pr">
+          <div class="case-body">
+            <p class="case-tag"><span class="chip">Python tool</span></p>
+            <h3 id="learning-title">Learning tools</h3>
+            <p class="case-intro">A small Python command-line tool for a daily prayer check-in, for myself and anyone who wants a simple checklist in a terminal.</p>
+            <dl class="case-facts">
               <div>
-                <dt>Problem</dt>
-                <dd>Simple daily habits need a tool that runs offline in a terminal with no setup.</dd>
+                <dt>Role</dt>
+                <dd>Solo developer.</dd>
+              </div>
+              <div>
+                <dt>What I built</dt>
+                <dd>
+                  <ul>
+                    <li>One Python file with a numbered menu. It lists the five prayers, marks one as done, saves the state to a local JSON file and prints the daily total, such as 2/5 Done.</li>
+                    <li>Only the Python standard library: no database and nothing to install.</li>
+                  </ul>
+                </dd>
+              </div>
+              <div>
+                <dt>Decisions</dt>
+                <dd>
+                  <ul>
+                    <li>A JSON file keeps the state small enough to read and edit by hand. The cost is that the file saves one daily status, not a history.</li>
+                  </ul>
+                </dd>
               </div>
               <div>
                 <dt>Result</dt>
-                <dd>A small Python program that tracks the five daily prayers in a local JSON file, marks each one from a menu and prints the daily total.</dd>
+                <dd>A working terminal tool that marks prayers, saves progress and shows the daily total. The preview shows real output from the program.</dd>
+              </div>
+              <div>
+                <dt>Limitation</dt>
+                <dd>Saving each day under its date is still an open task in the code, so there is no history view yet.</dd>
+              </div>
+              <div>
+                <dt>Links</dt>
+                <dd>No public code yet.</dd>
               </div>
             </dl>
           </div>
@@ -219,37 +316,56 @@
     <div class="wrap">
       <p class="kicker">Toolbox</p>
       <h2 id="skills-title">Skills</h2>
-      <p class="section-lead">The languages, frameworks and tools I use to build and ship projects.</p>
+      <p class="section-lead">Grouped by area, with a project that shows each one in use.</p>
 
       <div class="skills-grid">
-        <div class="skill-group reveal">
-          <h3>Languages</h3>
+        <div class="skill-group tilt reveal">
+          <h3>Front end</h3>
+          <p class="skill-proof">Proved by <a href="#baith-al-hikma">Baith Al Hikma</a> and this site</p>
           <ul class="tags">
-            <li>JavaScript</li>
-            <li>Python</li>
-            <li>Dart</li>
-            <li>Kotlin</li>
             <li>HTML</li>
             <li>CSS</li>
+            <li>JavaScript</li>
+            <li>Tailwind CSS</li>
+            <li>Responsive layout</li>
+            <li>Accessibility</li>
           </ul>
         </div>
-        <div class="skill-group reveal">
-          <h3>Mobile &amp; media</h3>
+        <div class="skill-group tilt reveal">
+          <h3>Back end</h3>
+          <p class="skill-proof">Proved by <a href="#baith-al-hikma">Baith Al Hikma</a> and <a href="#learning-tools">Learning tools</a></p>
+          <ul class="tags">
+            <li>Node.js</li>
+            <li>SQLite</li>
+            <li>JSON API</li>
+            <li>Python</li>
+            <li>JSON files</li>
+          </ul>
+        </div>
+        <div class="skill-group tilt reveal">
+          <h3>Mobile</h3>
+          <p class="skill-proof">Proved by <a href="#deeds">Deeds</a> and <a href="#wiremirror">WireMirror</a></p>
           <ul class="tags">
             <li>Flutter</li>
+            <li>Dart</li>
+            <li>Kotlin</li>
             <li>Android</li>
             <li>Android TV</li>
             <li>MediaProjection</li>
             <li>MediaCodec</li>
-            <li>WebRTC</li>
+            <li>UDP transport</li>
           </ul>
         </div>
-        <div class="skill-group reveal">
-          <h3>Tools &amp; workflow</h3>
+        <div class="skill-group tilt reveal">
+          <h3>Tools</h3>
+          <p class="skill-proof">Proved by <a href="#wiremirror">WireMirror</a>, <a href="#deeds">Deeds</a> and this site</p>
           <ul class="tags">
             <li>Git</li>
             <li>GitHub</li>
             <li>Linux</li>
+            <li>Gradle</li>
+            <li>adb</li>
+            <li>Android emulator</li>
             <li>Shell scripting</li>
           </ul>
         </div>
@@ -264,9 +380,9 @@
 
       <div class="about-grid">
         <div class="about-text reveal">
-          <p>I am Muhammed Ameen K, a Computer Science student at the University of the People, based in Kozhikode, Kerala, India. I learn software development by building real projects, and I care about getting the details right: correct results, fast pages and clean interfaces.</p>
-          <p>My career target is Forward Deployed Engineering. I want to work close to the people who use the software, understand their problem and ship the tool that solves it. I am building toward that goal through projects like Deeds, WireMirror and Baith Al Hikma.</p>
-          <p>I also test mobile apps on Tester Work, which keeps me looking at software from the user's side.</p>
+          <p>I am Muhammed Ameen K, a Computer Science student at the University of the People, based in Kozhikode, Kerala, India. I learn by building real tools for problems I know, then writing tests for the core logic and noting in the README what still does not work.</p>
+          <p>My career target is Forward Deployed Engineering: work close to the people who use the software, understand their problem and ship the tool that solves it. I also test mobile apps on Tester Work, which keeps me looking at software from the user's side.</p>
+          <p class="now-line"><span class="now-label">Now</span>I am finishing WireMirror's USB cable mode and app audio on the test rig. Testing on a physical phone and TV is next.</p>
         </div>
 
         <div class="about-side">
@@ -301,7 +417,7 @@
       <p class="section-lead">Want to talk about a role, a project or a collaboration? Email is the fastest way to reach me.</p>
 
       <div class="contact-grid">
-        <a class="contact-card reveal" href="mailto:ameenkariot@gmail.com">
+        <a class="contact-card tilt reveal" href="mailto:ameenkariot@gmail.com">
           <span class="ci" aria-hidden="true">
             <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
           </span>
@@ -310,7 +426,7 @@
             <span class="value">ameenkariot@gmail.com</span>
           </span>
         </a>
-        <a class="contact-card reveal" href="https://www.linkedin.com/in/muhammad-ameen-k-2400183aa/" target="_blank" rel="noopener">
+        <a class="contact-card tilt reveal" href="https://www.linkedin.com/in/muhammad-ameen-k-2400183aa/" target="_blank" rel="noopener">
           <span class="ci" aria-hidden="true">
             <svg class="ic" viewBox="0 0 24 24" fill="currentColor"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14zM8.34 9.5H5.67V18h2.67V9.5zM7 8.5a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3zM18 18v-4.7c0-2.5-1.33-3.66-3.1-3.66-1.43 0-2.07.79-2.43 1.34V9.5h-2.67c.04.75 0 8.5 0 8.5h2.67v-4.75c0-.25.02-.5.1-.68.2-.5.67-1.03 1.46-1.03 1.03 0 1.44.78 1.44 1.93V18H18z"/></svg>
           </span>
@@ -319,7 +435,7 @@
             <span class="value">linkedin.com/in/muhammad-ameen-k-2400183aa</span>
           </span>
         </a>
-        <a class="contact-card reveal" href="https://github.com/m-ameen-k" target="_blank" rel="noopener">
+        <a class="contact-card tilt reveal" href="https://github.com/m-ameen-k" target="_blank" rel="noopener">
           <span class="ci" aria-hidden="true">
             <svg class="ic" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.73.5.5 5.73.5 12c0 5.08 3.29 9.39 7.86 10.91.58.1.79-.25.79-.56 0-.27-.01-1.17-.02-2.12-3.2.7-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.56-.29-5.26-1.28-5.26-5.69 0-1.26.45-2.29 1.19-3.09-.12-.29-.52-1.47.11-3.06 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.8 0c2.2-1.49 3.17-1.18 3.17-1.18.64 1.59.24 2.77.12 3.06.74.8 1.19 1.83 1.19 3.09 0 4.42-2.7 5.4-5.27 5.68.41.36.78 1.06.78 2.14 0 1.54-.01 2.79-.01 3.17 0 .31.21.67.8.56A10.52 10.52 0 0 0 23.5 12C23.5 5.73 18.27.5 12 .5Z"/></svg>
           </span>

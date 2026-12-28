@@ -80,23 +80,24 @@
   window.addEventListener("resize", updateNav, { passive: true });
   updateNav();
 
-  /* Card sheen and a slight tilt follow the pointer on fine pointers only. */
+  /* Sheen and a slight tilt follow the pointer on skill and contact panels.
+     Fine pointers only. */
   if (!reduce && fine) {
-    [].slice.call(document.querySelectorAll(".card")).forEach(function (card) {
-      card.addEventListener("pointermove", function (e) {
-        var r = card.getBoundingClientRect();
+    [].slice.call(document.querySelectorAll(".tilt")).forEach(function (panel) {
+      panel.addEventListener("pointermove", function (e) {
+        var r = panel.getBoundingClientRect();
         var w = Math.max(1, r.width);
         var h = Math.max(1, r.height);
         var x = (e.clientX - r.left) / w;
         var y = (e.clientY - r.top) / h;
-        card.style.setProperty("--mx", e.clientX - r.left + "px");
-        card.style.setProperty("--my", e.clientY - r.top + "px");
-        card.style.setProperty("--rx", (-(y - 0.5) * 5).toFixed(2) + "deg");
-        card.style.setProperty("--ry", ((x - 0.5) * 6).toFixed(2) + "deg");
+        panel.style.setProperty("--mx", e.clientX - r.left + "px");
+        panel.style.setProperty("--my", e.clientY - r.top + "px");
+        panel.style.setProperty("--rx", (-(y - 0.5) * 5).toFixed(2) + "deg");
+        panel.style.setProperty("--ry", ((x - 0.5) * 6).toFixed(2) + "deg");
       });
-      card.addEventListener("pointerleave", function () {
-        card.style.setProperty("--rx", "0deg");
-        card.style.setProperty("--ry", "0deg");
+      panel.addEventListener("pointerleave", function () {
+        panel.style.setProperty("--rx", "0deg");
+        panel.style.setProperty("--ry", "0deg");
       });
     });
   }
