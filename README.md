@@ -76,3 +76,7 @@ Update the README when the file exists.
 ## Deployment
 
 Static site, deployed with GitHub Pages from this repository by `.github/workflows/pages.yml` on every push to `main`.
+
+## License
+
+MIT — see [LICENSE](LICENSE).
