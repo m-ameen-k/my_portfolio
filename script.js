@@ -1,412 +1,204 @@
 (function () {
   "use strict";
+  var links = document.querySelectorAll(".nav a");
+  var sections = document.querySelectorAll("main section[id]");
 
-  var root = document.documentElement;
-  var reduce =
-    window.matchMedia &&
-    window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var fine =
-    window.matchMedia &&
-    window.matchMedia("(hover: hover) and (pointer: fine)").matches;
-
-  /* Reveal on scroll. The hidden state only applies when JS adds .js,
-     so content stays visible if scripts fail or motion is reduced. */
-  if (!reduce) {
-    root.classList.add("js");
-
-    var pending = [].slice.call(document.querySelectorAll(".reveal"));
-    var observer = null;
-
-    function show(el) {
-      el.classList.add("in");
-      if (observer) observer.unobserve(el);
-    }
-
-    function showInView() {
-      if (!pending.length) return;
-      var vh = window.innerHeight || root.clientHeight;
-      pending = pending.filter(function (el) {
-        if (el.classList.contains("in")) return false;
-        var r = el.getBoundingClientRect();
-        if (r.top < vh * 0.94 && r.bottom > 0) {
-          show(el);
-          return false;
-        }
-        return true;
-      });
-    }
-
-    if ("IntersectionObserver" in window) {
-      observer = new IntersectionObserver(
-        function (entries) {
-          entries.forEach(function (entry) {
-            if (entry.isIntersecting) show(entry.target);
-          });
-        },
-        { threshold: 0.12, rootMargin: "0px 0px -6% 0px" }
-      );
-      pending.forEach(function (el) {
-        observer.observe(el);
-      });
-    }
-
-    window.addEventListener("scroll", showInView, { passive: true });
-    window.addEventListener("resize", showInView, { passive: true });
-    showInView();
-  }
-
-  /* Highlight the current section in the header nav. */
-  var links = [].slice.call(document.querySelectorAll(".nav a[href^='#']"));
-  var sections = [].slice.call(document.querySelectorAll("main section[id]"));
-
+  // Highlight the section being read.
   function updateNav() {
-    if (!links.length || !sections.length) return;
-    var line = (window.scrollY || 0) + window.innerHeight * 0.45;
-    var currentId = null;
-    sections.forEach(function (section) {
-      var top = section.getBoundingClientRect().top + (window.scrollY || 0);
-      if (top <= line) currentId = section.id;
+    var current = "";
+    sections.forEach(function (s) {
+      if (s.getBoundingClientRect().top <= window.innerHeight * 0.4) current = s.id;
     });
-    links.forEach(function (link) {
-      if (link.getAttribute("href") === "#" + currentId) {
-        link.setAttribute("aria-current", "location");
-      } else {
-        link.removeAttribute("aria-current");
-      }
+    links.forEach(function (a) {
+      if (a.getAttribute("href") === "#" + current) a.setAttribute("aria-current", "location");
+      else a.removeAttribute("aria-current");
     });
   }
-
   window.addEventListener("scroll", updateNav, { passive: true });
-  window.addEventListener("resize", updateNav, { passive: true });
   updateNav();
 
-  /* Sheen and a slight tilt follow the pointer on skill and contact panels.
-     Fine pointers only. */
-  if (!reduce && fine) {
-    [].slice.call(document.querySelectorAll(".tilt")).forEach(function (panel) {
-      panel.addEventListener("pointermove", function (e) {
-        var r = panel.getBoundingClientRect();
-        var w = Math.max(1, r.width);
-        var h = Math.max(1, r.height);
-        var x = (e.clientX - r.left) / w;
-        var y = (e.clientY - r.top) / h;
-        panel.style.setProperty("--mx", e.clientX - r.left + "px");
-        panel.style.setProperty("--my", e.clientY - r.top + "px");
-        panel.style.setProperty("--rx", (-(y - 0.5) * 5).toFixed(2) + "deg");
-        panel.style.setProperty("--ry", ((x - 0.5) * 6).toFixed(2) + "deg");
-      });
-      panel.addEventListener("pointerleave", function () {
-        panel.style.setProperty("--rx", "0deg");
-        panel.style.setProperty("--ry", "0deg");
-      });
+  var copy = document.getElementById("copy");
+  if (copy) {
+    copy.addEventListener("click", function () {
+      var email = copy.dataset.email;
+      if (!navigator.clipboard) { copy.textContent = email; return; }
+      navigator.clipboard.writeText(email).then(
+        function () { copy.textContent = "Email address copied"; },
+        function () { copy.textContent = email; }
+      );
+    });
+  }
+})();
+
+(function () {
+  "use strict";
+  var all = function (q) { return Array.prototype.slice.call(document.querySelectorAll(q)); };
+  var root = document.documentElement;
+  var calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var mouse = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+
+  // Scroll: progress bar, and project screenshots turn to face the reader.
+  var queued = false;
+  function paint() {
+    queued = false;
+    var max = root.scrollHeight - window.innerHeight;
+    root.style.setProperty("--s", max > 0 ? window.scrollY / max : 0);
+    if (calm) return;
+    all(".case").forEach(function (c) {
+      var top = c.getBoundingClientRect().top;
+      var p = Math.max(0, Math.min(1, (top - window.innerHeight * 0.2) / (window.innerHeight * 0.7)));
+      c.querySelector(".shot").style.setProperty("--p", p.toFixed(3));
+    });
+  }
+  function queue() {
+    if (!queued) { queued = true; requestAnimationFrame(paint); }
+  }
+  window.addEventListener("scroll", queue, { passive: true });
+  window.addEventListener("resize", queue);
+  paint();
+
+  // Hero: the 3D stack follows the pointer.
+  var hero = document.querySelector(".hero");
+  var stage = document.getElementById("stage");
+  if (!calm && mouse && stage) {
+    hero.addEventListener("pointermove", function (e) {
+      stage.style.setProperty("--ry", ((e.clientX / window.innerWidth - 0.5) * 18).toFixed(2) + "deg");
+      stage.style.setProperty("--rx", ((0.5 - e.clientY / window.innerHeight) * 12).toFixed(2) + "deg");
     });
   }
 
-  /* 3D lattice field behind the whole page.
-     Drawn with plain Canvas 2D: no libraries, no WebGL, no network.
-     - It is fixed behind every section and keeps running while you scroll.
-     - Pointer (fine pointers only) tilts the field and moves a soft light.
-     - Dragging anywhere on the field rotates it (mouse and touch).
-     - Reduced motion: one still frame, no loop, no pointer effects.
-     - The browser pauses the loop in hidden tabs; nothing else stops it. */
-  var canvas = document.getElementById("field");
-
-  if (canvas && canvas.getContext) {
-    var ctx = canvas.getContext("2d");
-    var W = 0;
-    var H = 0;
-    var cols = 30;
-    var rows = 16;
-    var raf = 0;
-    var t0 = performance.now();
-    var lastFrame = 0;
-
-    var yaw = 0.5;
-    var pitch = 0.46;
-    var targetYaw = 0.5;
-    var targetPitch = 0.46;
-
-    var ptr = { active: false, nx: 0, ny: 0, x: 0, y: 0 };
-    var drag = { active: false, id: null, x: 0, y: 0 };
-    var meteors = [];
-    var pulseAt = -10000;
-    var keys = "";
-
-    function resize() {
-      W = Math.max(1, window.innerWidth);
-      H = Math.max(1, window.innerHeight);
-      var dpr = Math.min(window.devicePixelRatio || 1, W < 720 ? 1.25 : 1.5);
-      canvas.width = Math.round(W * dpr);
-      canvas.height = Math.round(H * dpr);
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-
-      var narrow = W < 760;
-      cols = narrow ? 22 : 34;
-      rows = narrow ? 15 : 18;
-
-      if (reduce) draw(performance.now());
-    }
-
-    function spawnMeteor(delay) {
-      var dir = Math.random() < 0.5 ? 1 : -1;
-      var startX = dir === 1 ? -80 : W + 80;
-      var startY = H * (0.06 + Math.random() * 0.3);
-      var length = W * (0.55 + Math.random() * 0.25);
-      var drop = H * (0.2 + Math.random() * 0.16);
-      meteors.push({
-        x0: startX,
-        y0: startY,
-        dx: dir * length,
-        dy: drop,
-        born: performance.now() + (delay || 0),
-        dur: 900 + Math.random() * 500
+  // Reveal blocks as they enter the screen.
+  if (!calm && "IntersectionObserver" in window) {
+    root.classList.add("js");
+    var io = new IntersectionObserver(function (items) {
+      items.forEach(function (i) {
+        if (i.isIntersecting) { i.target.classList.add("in"); io.unobserve(i.target); }
       });
-      if (meteors.length > 10) meteors.shift();
-    }
-
-    function draw(now) {
-      var t = reduce ? 0 : (now - t0) / 1000;
-      ctx.clearRect(0, 0, W, H);
-
-      var narrow = W < 760;
-      var cx = W * (narrow ? 0.5 : 0.66);
-      var cy = H * 0.5;
-      var unit = narrow
-        ? Math.min(W * 0.46, H * 0.5)
-        : Math.min(W * 0.42, H * 0.72);
-
-      var pointerYaw = ptr.active && fine ? ptr.nx * 0.22 : 0;
-      var pointerPitch = ptr.active && fine ? -ptr.ny * 0.12 : 0;
-      var drift = reduce ? 0 : Math.sin(t * 0.14) * 0.1;
-      var pulseAge = (now - pulseAt) / 1000;
-      var rippleOn = !reduce && pulseAge >= 0 && pulseAge < 2;
-
-      var y = yaw + pointerYaw + drift;
-      var p = Math.max(0.1, Math.min(1.05, pitch + pointerPitch));
-      var cosY = Math.cos(y);
-      var sinY = Math.sin(y);
-      var cosP = Math.cos(p);
-      var sinP = Math.sin(p);
-
-      var span = 1.55;
-      var focal = 3.3;
-      var zOffset = 2.15;
-      var i;
-      var j;
-
-      for (j = 0; j < rows; j++) {
-        var v = (j / (rows - 1)) * 2 - 1;
-        for (i = 0; i < cols; i++) {
-          var u = (i / (cols - 1)) * 2 - 1;
-          var wx = u * span;
-          var wz = v * span;
-
-          var wave =
-            Math.sin(u * 2.5 + t * 0.5) * 0.16 +
-            Math.cos(v * 2.1 - t * 0.36) * 0.13;
-
-          if (ptr.active && fine) {
-            var dx = u - ptr.nx * 1.15;
-            var dz = v - ptr.ny * 1.15;
-            wave += 0.34 * Math.exp(-(dx * dx + dz * dz) * 2.4);
-          }
-
-          if (rippleOn) {
-            var dist = Math.sqrt(u * u + v * v);
-            var ring =
-              Math.sin(dist * 7 - pulseAge * 8) *
-              Math.exp(-Math.pow((dist - pulseAge * 1.25) * 2.2, 2));
-            wave += ring * 0.7 * (1 - pulseAge / 2);
-          }
-
-          var wy = wave;
-
-          var x1 = wx * cosY - wz * sinY;
-          var z1 = wx * sinY + wz * cosY;
-          var y2 = wy * cosP - z1 * sinP;
-          var z2 = wy * sinP + z1 * cosP;
-
-          var depth = focal + z2 + zOffset;
-          if (depth < 0.6) continue;
-          var s = focal / depth;
-
-          var px = cx + x1 * s * unit;
-          var py = cy - y2 * s * unit * 1.15 + 0.22 * unit * s;
-
-          if (px < -20 || px > W + 20 || py < -20 || py > H + 20) continue;
-
-          var near = Math.max(0, Math.min(1, (s - 0.55) / 0.75));
-          var lift = Math.max(0, Math.min(1, (wave + 0.25) * 1.8));
-          var size = 1.1 + near * 2.1 + lift * 0.6;
-          var alpha = Math.min(
-            0.95,
-            (0.28 + near * 0.58 + lift * 0.22) * 0.86
-          );
-
-          var r1 = Math.round(122 + (159 - 122) * lift);
-          var g1 = Math.round(167 + (245 - 167) * lift);
-          var b1 = Math.round(255 + (207 - 255) * lift);
-          ctx.fillStyle =
-            "rgba(" + r1 + "," + g1 + "," + b1 + "," + alpha.toFixed(3) + ")";
-          ctx.beginPath();
-          ctx.arc(px, py, size, 0, 6.2832);
-          ctx.fill();
-        }
-      }
-
-      if (ptr.active && fine) {
-        var glow = ctx.createRadialGradient(ptr.x, ptr.y, 0, ptr.x, ptr.y, 300);
-        glow.addColorStop(0, "rgba(159,245,207,0.14)");
-        glow.addColorStop(1, "rgba(159,245,207,0)");
-        ctx.fillStyle = glow;
-        ctx.fillRect(ptr.x - 300, ptr.y - 300, 600, 600);
-      }
-
-      if (!reduce && meteors.length) {
-        for (var m = meteors.length - 1; m >= 0; m--) {
-          var mt = meteors[m];
-          var age = now - mt.born;
-          if (age < 0) continue;
-          var prog = age / mt.dur;
-          if (prog >= 1) {
-            meteors.splice(m, 1);
-            continue;
-          }
-          var hx = mt.x0 + mt.dx * prog;
-          var hy = mt.y0 + mt.dy * prog;
-          var tail = Math.max(0, prog - 0.16);
-          var tx = mt.x0 + mt.dx * tail;
-          var ty = mt.y0 + mt.dy * tail;
-          var ma = Math.sin(Math.PI * prog);
-
-          var streak = ctx.createLinearGradient(tx, ty, hx, hy);
-          streak.addColorStop(0, "rgba(122,167,255,0)");
-          streak.addColorStop(1, "rgba(159,245,207," + (ma * 0.9).toFixed(3) + ")");
-          ctx.strokeStyle = streak;
-          ctx.lineWidth = 2;
-          ctx.lineCap = "round";
-          ctx.beginPath();
-          ctx.moveTo(tx, ty);
-          ctx.lineTo(hx, hy);
-          ctx.stroke();
-
-          ctx.fillStyle = "rgba(244,247,251," + (ma * 0.95).toFixed(3) + ")";
-          ctx.beginPath();
-          ctx.arc(hx, hy, 1.9, 0, 6.2832);
-          ctx.fill();
-        }
-      }
-    }
-
-    function frame(now) {
-      raf = window.requestAnimationFrame(frame);
-      if (now - lastFrame < 33) return;
-      lastFrame = now;
-
-      yaw += (targetYaw - yaw) * 0.07;
-      pitch += (targetPitch - pitch) * 0.07;
-      draw(now);
-    }
-
-    if (!reduce) {
-      canvas.addEventListener("pointerdown", function (e) {
-        if (e.pointerType === "mouse" && e.button !== 0) return;
-        drag.active = true;
-        drag.id = e.pointerId;
-        drag.x = e.clientX;
-        drag.y = e.clientY;
-        canvas.classList.add("dragging");
-        try {
-          if (canvas.setPointerCapture) canvas.setPointerCapture(e.pointerId);
-        } catch (err) {
-          /* ignore pointers that cannot be captured */
-        }
-      });
-
-      window.addEventListener(
-        "pointermove",
-        function (e) {
-          if (e.pointerType !== "touch") {
-            ptr.active = true;
-            ptr.x = e.clientX;
-            ptr.y = e.clientY;
-            ptr.nx = (e.clientX / Math.max(1, W)) * 2 - 1;
-            ptr.ny = (e.clientY / Math.max(1, H)) * 2 - 1;
-          }
-          if (drag.active && e.pointerId === drag.id) {
-            var dx = e.clientX - drag.x;
-            var dy = e.clientY - drag.y;
-            drag.x = e.clientX;
-            drag.y = e.clientY;
-            targetYaw += dx * 0.007;
-            targetPitch = Math.max(0.12, Math.min(1, targetPitch + dy * 0.004));
-          }
-        },
-        { passive: true }
-      );
-
-      function endDrag(e) {
-        if (!drag.active || (e && e.pointerId !== drag.id)) return;
-        drag.active = false;
-        drag.id = null;
-        canvas.classList.remove("dragging");
-      }
-
-      window.addEventListener("pointerup", endDrag);
-      window.addEventListener("pointercancel", endDrag);
-      window.addEventListener("blur", function () {
-        ptr.active = false;
-        endDrag(null);
-      });
-      document.documentElement.addEventListener("mouseleave", function () {
-        ptr.active = false;
-      });
-
-      /* Small hidden moments, with no labels. */
-      var logo = document.querySelector(".logo");
-      if (logo) {
-        logo.addEventListener("click", function () {
-          spawnMeteor(0);
-          spawnMeteor(170);
-        });
-      }
-
-      var monogram = document.querySelector(".monogram");
-      if (monogram) {
-        monogram.addEventListener("click", function () {
-          pulseAt = performance.now();
-        });
-      }
-
-      window.addEventListener("keydown", function (e) {
-        if (e.ctrlKey || e.metaKey || e.altKey) return;
-        var target = e.target;
-        if (
-          target &&
-          (target.tagName === "INPUT" ||
-            target.tagName === "TEXTAREA" ||
-            target.isContentEditable)
-        ) {
-          return;
-        }
-        if (typeof e.key !== "string" || !/^[a-zA-Z]$/.test(e.key)) return;
-        keys = (keys + e.key.toLowerCase()).slice(-9);
-        if (keys === "kozhikode") {
-          keys = "";
-          for (var k = 0; k < 5; k++) spawnMeteor(k * 170);
-        }
-      });
-
-      document.addEventListener("visibilitychange", function () {
-        if (!document.hidden) lastFrame = 0;
-      });
-
-      raf = window.requestAnimationFrame(frame);
-    }
-
-    window.addEventListener("resize", resize, { passive: true });
-    window.addEventListener("orientationchange", resize, { passive: true });
-    window.addEventListener("load", resize);
-    resize();
+    }, { threshold: 0.08 });
+    all(".reveal").forEach(function (el) { io.observe(el); });
   }
+
+  // Project filter.
+  all(".filters button").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var f = b.dataset.f;
+      all(".filters button").forEach(function (x) { x.setAttribute("aria-pressed", x === b); });
+      all(".case").forEach(function (c) { c.hidden = f !== "all" && c.dataset.k !== f; });
+      queue();
+    });
+  });
+  // A link to a hidden project brings all projects back.
+  all(".stage a").forEach(function (a) {
+    a.addEventListener("click", function () { document.querySelector('[data-f="all"]').click(); });
+  });
+
+  // Click a screenshot to see it larger.
+  var zoom = document.getElementById("zoom");
+  if (zoom && zoom.showModal) {
+    all(".shot img").forEach(function (img) {
+      img.tabIndex = 0;
+      img.setAttribute("role", "button");
+      function open() {
+        var big = zoom.querySelector("img");
+        big.src = img.src;
+        big.alt = img.alt;
+        zoom.showModal();
+      }
+      img.addEventListener("click", open);
+      img.addEventListener("keydown", function (e) {
+        if (e.key === "Enter" || e.key === " ") { e.preventDefault(); open(); }
+      });
+    });
+  }
+})();
+
+// Small inheritance example: one spouse with sons and daughters.
+(function () {
+  "use strict";
+  var sp = document.getElementById("d-sp"), s = document.getElementById("d-s"), d = document.getElementById("d-d");
+  var bar = document.getElementById("d-bar"), out = document.getElementById("d-out");
+  if (!sp) return;
+  function frac(n, m) {
+    var a = n, b = m;
+    while (b) { var r = a % b; a = b; b = r; }
+    return n / a + "/" + m / a;
+  }
+  function show() {
+    var k = sp.value === "wife" ? 8 : 4, sons = +s.value, girls = +d.value, parts = 2 * sons + girls;
+    var rows = [
+      [sp.value === "wife" ? "Wife" : "Husband", parts, frac(1, k), "#7ee08a"],
+      [sons > 1 ? "Each son" : "Son", 2 * sons * (k - 1), frac(2 * (k - 1), k * parts), "#6aa8ff"]
+    ];
+    if (girls) rows.push([girls > 1 ? "Each daughter" : "Daughter", girls * (k - 1), frac(k - 1, k * parts), "#ffb454"]);
+    bar.innerHTML = rows.map(function (x) { return '<i style="flex:' + x[1] + ';background:' + x[3] + '"></i>'; }).join("");
+    out.innerHTML = rows.map(function (x) { return '<li><b style="color:' + x[3] + '">' + x[0] + '</b>: ' + x[2] + '</li>'; }).join("");
+  }
+  [sp, s, d].forEach(function (el) { el.addEventListener("change", show); });
+  show();
+})();
+
+// 3D background: a field of dots whose shape and colour follow the project on screen.
+(function () {
+  "use strict";
+  var cv = document.createElement("canvas"), g = cv.getContext("2d");
+  if (!g) return;
+  cv.id = "field";
+  cv.setAttribute("aria-hidden", "true");
+  document.body.prepend(cv);
+  var calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var shapes = {
+    wave: function (x, z, t) { return Math.sin(x * 2.5 + t) * 0.5 + Math.sin(z * 7 + t * 0.7) * 0.5; },
+    terraces: function (x, z, t) { return (x < -0.3 ? -0.4 : x < 0.4 ? 0.9 : 0.2) + Math.sin(z * 9 + t) * 0.15; },
+    swell: function (x, z, t) { return Math.sin(x * 1.3 + z * 4 + t * 0.5); },
+    ripple: function (x, z, t) { return Math.sin(Math.hypot(x, (z - 0.4) * 3) * 6 - t * 2.5) * 0.8; },
+    shelves: function (x, z, t) { return (Math.sin(z * 26) > 0 ? 0.6 : -0.5) + Math.sin(x * 2 + t) * 0.12; }
+  };
+  var home = [[139, 132, 255], "wave"];
+  var looks = {
+    faraid: [[126, 224, 138], "terraces"],
+    deeds: [[79, 209, 181], "swell"],
+    wiremirror: [[106, 168, 255], "ripple"],
+    "baith-al-hikma": [[255, 180, 84], "shelves"]
+  };
+  var names = Object.keys(shapes), mix = { wave: 1, terraces: 0, swell: 0, ripple: 0, shelves: 0 };
+  var look = home, rgb = home[0].slice(), W, H, t = 0, mx = 0, aim = 0;
+
+  function size() {
+    var r = Math.min(window.devicePixelRatio || 1, 1.5);
+    W = window.innerWidth; H = window.innerHeight;
+    cv.width = W * r; cv.height = H * r;
+    g.setTransform(r, 0, 0, r, 0, 0);
+  }
+  function pick() {
+    look = home;
+    Object.keys(looks).forEach(function (id) {
+      var el = document.getElementById(id);
+      if (!el || el.hidden) return;
+      var b = el.getBoundingClientRect();
+      if (b.top < H * 0.55 && b.bottom > H * 0.45) look = looks[id];
+    });
+  }
+  function draw(ease) {
+    names.forEach(function (n) { mix[n] += ((look[1] === n ? 1 : 0) - mix[n]) * ease; });
+    rgb = rgb.map(function (v, i) { return v + (look[0][i] - v) * ease; });
+    mx += (aim - mx) * 0.05;
+    var active = names.filter(function (n) { return mix[n] > 0.01; });
+    var cols = W < 700 ? 44 : 90, rows = 26;
+    g.clearRect(0, 0, W, H);
+    for (var j = rows - 1; j >= 0; j--) {
+      var z = j / (rows - 1), f = 1 / (0.6 + z * 2.4), dot = 1 + f * 1.8;
+      g.fillStyle = "rgba(" + rgb.map(Math.round) + "," + (0.1 + f * 0.3).toFixed(2) + ")";
+      for (var i = 0; i < cols; i++) {
+        var x = i / (cols - 1) * 4 - 2, h = 0;
+        for (var a = 0; a < active.length; a++) h += shapes[active[a]](x, z, t) * mix[active[a]];
+        g.fillRect(W / 2 + (x + mx * 0.1) * W * 0.8 * f, H * 0.45 + H * (0.32 - h * 0.06) * f, dot, dot);
+      }
+    }
+  }
+  function loop() { t += 0.012; draw(0.04); requestAnimationFrame(loop); }
+  window.addEventListener("resize", function () { size(); if (calm) draw(1); });
+  window.addEventListener("scroll", function () { pick(); if (calm) draw(1); }, { passive: true });
+  window.addEventListener("pointermove", function (e) { aim = e.clientX / W - 0.5; }, { passive: true });
+  size(); pick();
+  if (calm) draw(1); else loop();
 })();
